@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Can two multiplications do the work of three? Watch the last term.
+
+00:00:07.000 --> 00:00:14.000
+We want the constant and linear coefficients when two straight lines multiply.
+
+00:00:14.000 --> 00:00:21.000
+The usual recipe takes three products. One constant product and two cross products.
+
+00:00:21.000 --> 00:00:28.000
+Instead, evaluate the product at zero and at a second point.
+
+00:00:28.000 --> 00:00:35.000
+Subtract the first reading and divide by the distance between the points.
+
+00:00:35.000 --> 00:00:42.000
+Our slope contains an extra term. Its size depends on that distance.
+
+00:00:42.000 --> 00:00:49.000
+We could shrink the distance forever. We need an exact answer in finite time.
+
+00:00:49.000 --> 00:00:56.000
+So take another reading, on the opposite side. The two errors cancel.
+
+00:00:56.000 --> 00:01:03.000
+That costs three products again. Where could we possibly save anything?
+
+00:01:03.000 --> 00:01:10.000
+Stack four copies of the recipe. Give them all the same parameter.
+
+00:01:10.000 --> 00:01:17.000
+Multiply four linear terms together. The highest possible power of our parameter is four.
+
+00:01:17.000 --> 00:01:24.000
+Five settings recover the constant exactly. Each setting costs sixteen product gates.
+
+00:01:24.000 --> 00:01:31.000
+That makes eighty, just below the eighty one from repeating the usual recipe.
+
+00:01:31.000 --> 00:01:38.000
+With more copies, the extra settings grow linearly. The product count grows exponentially.
+
+00:01:38.000 --> 00:01:45.000
+Matrix algorithms also pay to recover exact answers. Their exponent counts additions too.
+
+00:01:45.000 --> 00:01:52.000
+Try changing the number of copies. When does the overhead stop dominating?
+

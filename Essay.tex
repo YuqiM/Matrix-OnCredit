@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz}
+\usepackage[margin=0.98in,top=1in,bottom=1in,headheight=16pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,urlcolor=accent]{hyperref}
+\definecolor{accent}{HTML}{2855A0}
+\definecolor{ink}{HTML}{152944}
+\definecolor{rust}{HTML}{B34425}
+\color{ink}\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\linespread{1.075}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries MATRIX MULTIPLICATION}
+\fancyhead[R]{\sffamily\small JSP-001033\quad / \quad EXPOSITION}
+\fancyfoot[L]{\sffamily\small Yuqi Meng project \quad / \quad AI-assisted \quad / \quad v1.0.0}
+\fancyfoot[R]{\sffamily\small\thepage\enspace / \enspace 5}
+\newcommand{\stage}[2]{\clearpage{\color{accent}\sffamily\small\bfseries #1}\par\vspace{2pt}{\huge\bfseries #2}\par\medskip}
+\newcommand{\minor}[1]{\par\medskip{\sffamily\color{accent}\large\bfseries #1}\par}
+\newcommand{\boxx}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{12pt}\colorbox{accent!8}{\parbox{\dimexpr\linewidth-24pt\relax}{#1}}\endgroup\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdftitle={Two products on credit},pdfauthor={Yuqi Meng project with ChatGPT}}
+\begin{document}
+{\color{accent}\sffamily\small\bfseries A MATHEMATICAL EXPERIMENT \quad / \quad 01}\par
+{\fontsize{24}{28}\selectfont\bfseries Two products on credit}\par\medskip
+
+Multiply two lines, $a+bt$ and $c+dt$. Keep the first two coefficients, discard the last. How many times must a quantity made from the first input multiply one made from the second?
+
+\[
+ (a+bt)(c+dt)=\underbrace{ac}_{\text{keep}}+\underbrace{(ad+bc)}_{\text{keep}}t+bd\,t^2 .
+\]
+Three products seem natural. I will offer you a two-product recipe with a small debt attached. The surprise is that taking on the same kind of debt four times lets you pay it back in full and still come out one product ahead.
+
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=.77cm,>=stealth]
+\draw[->,ink!45] (-1.4,0)--(1.6,0) node[right]{$t$};
+\draw[->,ink!45] (0,-.5)--(0,5.1);
+\draw[accent,very thick,domain=-1.28:1.2,samples=100] plot(\x,{(1+\x)^2});
+\draw[rust,thick] (-1,0)--(0,1)--(1,4);
+\foreach \x/\y in {-1/0,0/1,1/4}{\fill[ink] (\x,\y) circle (2pt);}
+\node[above left] at (-.5,.6) {slope $1$};
+\node[above left] at (.62,3.1) {slope $3$};
+\node[right,accent] at (1.12,4.4){$f(t)=(1+t)^2$};
+\node[below] at (-1,0){$-1$};\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
+\boxx{\textbf{Read the picture.} From the same central sample the two slopes straddle the true derivative $2$. Their mean recovers it exactly. How could an extra sample ever be cheaper?}
+
+\minor{Agree on the currency}
+We work over $\C$ and count bilinear products. A gate multiplies a linear form in $(a,b)$ by a linear form in $(c,d)$. Inputs can be recombined linearly and outputs can use linear combinations of gates. The least gate count is the bilinear rank. Later we put the cost of linear operations back into the matrix question.
+
+Our example is multiplication modulo $t^2$, also called dual-number multiplication. The output is the pair $B=(ac,ad+bc)$. It provides a small model of an exactness issue in fast matrix multiplication.
+
+\stage{02 \quad / \quad THE DEBT}{Why two cannot be exact here}
+A bilinear form on the two pairs of inputs has a coefficient matrix. A single product gate gives an outer product and hence a matrix of rank at most one. The two output matrices are independent, and together span
+\[
+ \mathcal S=\left\{\begin{pmatrix}x&y\\y&0\end{pmatrix}:x,y\in\C\right\}.
+\]
+If two gates sufficed, their two matrices would span this very plane, so each would lie in it. But its determinant is $-y^2$. Rank at most one forces $y=0$, leaving only a line of possible gates. They cannot span a plane. The direct three-product recipe is optimal for one copy.
+
+\minor{What if the gates depend on a parameter?}
+For any fixed $t\ne0$ take the two products $P=ac$ and $Q=(a+tb)(c+td)$. Output
+\[
+ B(t)=\left(P,\frac{Q-P}{t}\right)=(ac,ad+bc+tbd).
+\]
+The debt is the bilinear error $tE$ with $E=(0,bd)$. At a fixed nonzero setting, division by $t$ is multiplication by a known scalar. The combined map extends polynomially to $t=0$ even though these particular instructions would divide by zero there.
+
+The rank is at most two away from zero, while the limit has rank three. This is a border-rank construction. The border rank is exactly two, since even in a limit a single gate has proportional output slices. Indeed the $2$ by $2$ minors of the two flattened output rows vanish on single gates and hence on their closure.
+
+\boxx{\textbf{A tempting shortcut.} Average the recipes at $t=1$ and $t=-1$. The error disappears, but we used $P$ once and two distinct values of $Q$. The count has returned to three. The trick that follows is to share the setting across a larger problem.}
+
+\stage{03 \quad / \quad THE REPAYMENT}{Five settings buy four copies}
+The tensor power $B^{\otimes k}$ is one bilinear map on two arrays indexed by bit strings of length $k$. On decomposable inputs it applies $B$ in each factor and takes the tensor product of the answers. Extending bilinearly defines it on all arrays. This differs from running $k$ unrelated scalar examples side by side.
+
+Index the arrays by subsets of $\{1,\ldots,k\}$. For a target subset $S$ the exact answer is
+\[
+ z_S=\sum_{A\subseteq S}x_A y_{S\setminus A}.
+\]
+Each coordinate contributes either the constant or one of the two cross terms. The direct count over all outputs is $\sum_S 2^{|S|}=3^k$.
+
+\minor{A shared variable keeps the bill small}
+Use the same $t$ in all $k$ factors. Each setting computes $F(t)=(B+tE)^{\otimes k}$ with at most $2^k$ product gates by expanding the two-gate recipes across the factors. Its coefficients are bilinear maps, its degree is at most $k$, and $F(0)=B^{\otimes k}$. The error may occupy many entries, yet all entries obey the same interpolation rule.
+
+For $k=4$, Lagrange interpolation at $1,2,3,4,5$ gives
+\[
+ F(0)=5F(1)-10F(2)+10F(3)-5F(4)+F(5).
+\]
+For example $f(t)=(2+t)^4$ gives $405-2560+6250-6480+2401=16$. The general weights at $j=1,\ldots,k+1$ are $(-1)^{j-1}\binom{k+1}j$, obtained by multiplying $(-i)/(j-i)$ over $i\ne j$ in that range.
+
+\begin{center}
+\begin{tabular}{r|rrrrr}
+Copies & 1 & 2 & 3 & 4 & 8\\\hline
+Direct $3^k$ & 3 & 9 & 27 & 81 & 6561\\
+Interpolation $(k+1)2^k$ & 4 & 12 & 32 & 80 & 2304
+\end{tabular}
+\end{center}
+\boxx{The comparison uses two explicit recipes. It does not establish the exact rank of the fourth power. For one copy our table even ignores the obvious reuse of $P$.}
+
+\stage{04 \quad / \quad THE EXPONENT}{Put the additions back}
+MathDB asks about exact, division-free arithmetic programs over $\C$. Write $M(n)$ for the smallest operation count for multiplying two $n$ by $n$ matrices on all inputs. Then
+\[
+ \omega=\inf\{\tau:M(n)=O(n^\tau)\}.
+\]
+The $n^2$ distinct quadratic outputs need distinct operation registers. The schoolbook algorithm gives $2\le\omega\le3$. To show $\omega=2$ it would suffice to obtain every exponent $2+\epsilon$, with constants allowed to depend on $\epsilon$.
+
+\minor{A conditional bridge}
+Suppose a fixed matrix size $m\ge2$ has a bilinear recipe using $r$ products at each nonzero setting. Suppose its combined map is polynomial of degree at most $d$ in the parameter and specializes to matrix multiplication at zero. Taking $k$ powers groups the $k$ row, inner and column indices into single indices. The constant map now multiplies matrices of side $b=m^k$. Interpolation gives a rank bound $R=(dk+1)r^k$.
+
+Freeze $k$. Recursively apply that exact recipe to blocks. All left forms occur on the left, so replacing scalars by matrix blocks preserves product order. Since the recipe is fixed, the linear work at each node is at most $C_k n^2$. Thus
+\[
+ C(n)\le R\,C(n/b)+C_k n^2 .
+\]
+On powers of $b$, summing the levels gives exponent at most $\max(2,\log_b R)$, with a logarithm in the equality case. Padding to the next power costs a fixed factor. Also $R\ge b^2$ by output independence. Consequently
+\[
+ \omega\le\log_b R=\log_m r+\frac{\log(dk+1)}{k\log m}.
+\]
+Now take the infimum over $k$. The last term disappears. Large linear-work constants could make a particular implementation slow. They do not change this exponent argument.
+
+\boxx{Our dual-number map is not matrix multiplication. The bridge describes what a suitable matrix recipe would achieve. It gives no numerical improvement for $\omega$ by itself.}
+
+\stage{05 \quad / \quad A CLAIM TO READ}{How low could the exponent go?}
+OpenAI's November 2026 manuscript reports $\omega=9/4$. The hard direction in that paper is a lower bound. Our interpolation calculation points the other way. It turns an available cheap family into an upper bound. Confusing these directions would turn a teaching example into a false solution.
+
+\minor{Where the claimed contradiction enters}
+Sections 1.2 and 2 compare the cost of testing several independent lists for repeated words. The output must say that all lists pass. The network may share work between lists, but the answers must be exact. The proposed lower bound charges more than $w^\sigma$ per input bit for a fixed $\sigma>0$ in a range of batch sizes, where $w$ indexes the growing lists.
+
+The manuscript argues that a strict exponent saving below $9/4$ would yield a finite bilinear witness and then, after specialization, a way to compress repeated networks. Iterating on a sorting-based test would give an upper cost $O(w^\eta)$ per bit for some $\eta<\sigma$ within the same range. No fixed constant can make those inequalities compatible for large $w$. The network estimates and specialization are cited claims, outside this lesson's checks. The linked Lean scope note reports exact exponent statements. MathDB still flags the full result as unverified.
+
+\minor{Reproduce the smaller claim}
+Use Lab.html to test interpolation against direct subset convolution. \texttt{Lesson.lean} checks the gate identity, cancellation, the matrix obstruction, the quartic weights and the cost inequality for every $k\ge4$. The tensor and recursion arguments are on paper. The teaching algorithm makes no claim of numerical stability.
+
+\minor{Sources and authorship}
+\small
+D. Bini, M. Capovani, G. Lotti and F. Romani, \emph{O($n^{2.7799}$) complexity for $n\times n$ approximate matrix multiplication}, Information Processing Letters 8 (1979), 234--235. V. Strassen, \emph{Gaussian elimination is not optimal}, Numerische Mathematik 13 (1969), 354--356.
+
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026}{\emph{The matrix multiplication exponent is nine fourths}} (2026), Sections 1--2 and \href{https://github.com/openai/math/blob/main/lean/docs/107.md}{Lean scope note 107}.
+
+\href{https://mathdb.com/p/i6365ff3de7c}{MathDB problem and community submissions} \enspace $\cdot$ \enspace
+\href{https://github.com/YuqiM/Matrix-OnCredit/releases/tag/v1.0.0}{Fixed edition, film, lab and Lean source}
+
+Yuqi Meng initiated and directed this exposition project and publishes it under YuqiM. ChatGPT generated the mathematical exposition, examples, code, diagrams and film with synthetic narration. The checks concern this lesson only. No independent verification of the cited full proof, peer review or prize decision is implied. This entry seeks Exposition credit only.
+\end{document}

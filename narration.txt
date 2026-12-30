@@ -1,0 +1,16 @@
+Can two multiplications do the work of three? Watch the last term.
+We want the constant and linear coefficients when two straight lines multiply.
+The usual recipe takes three products. One constant product and two cross products.
+Instead, evaluate the product at zero and at a second point.
+Subtract the first reading and divide by the distance between the points.
+Our slope contains an extra term. Its size depends on that distance.
+We could shrink the distance forever. We need an exact answer in finite time.
+So take another reading, on the opposite side. The two errors cancel.
+That costs three products again. Where could we possibly save anything?
+Stack four copies of the recipe. Give them all the same parameter.
+Multiply four linear terms together. The highest possible power of our parameter is four.
+Five settings recover the constant exactly. Each setting costs sixteen product gates.
+That makes eighty, just below the eighty one from repeating the usual recipe.
+With more copies, the extra settings grow linearly. The product count grows exponentially.
+Matrix algorithms also pay to recover exact answers. Their exponent counts additions too.
+Try changing the number of copies. When does the overhead stop dominating?

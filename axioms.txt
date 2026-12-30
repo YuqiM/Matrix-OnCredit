@@ -1,0 +1,7 @@
+'ExampleLab.two_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.outer' depends on axioms: [propext, Quot.sound]
+'ExampleLab.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.recover' depends on axioms: [propext, Quot.sound]
+'ExampleLab.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.savings' depends on axioms: [propext, Classical.choice, Quot.sound]
